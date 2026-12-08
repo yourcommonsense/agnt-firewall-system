@@ -133,7 +133,7 @@ For agents not written in Python. Shared state across callers, one process = one
 
 `python3 tstwall.py`
 
-44 checks, real filesystem/symlinks/DNS/subprocess.
+45 checks, real filesystem/symlinks/DNS/subprocess.
 Covers: traversal, symlink escape, dotenv in root, sibling-prefix dir (`work2` vs `work`), SSRF (IMDS, localhost, v6, mapped v4, NAT64, 6to4, decimal IP, malformed URL), shell chaining / substitution / pipe / find -exec, rate limit, taint -> egress block, secret in egress args, injection detection incl. zero-width / FEFF / soft hyphen / fullwidth evasion, redaction, log tamper detection.
 
 Regression tests - why? because these were real bugs in version 1.0 in Nov 2025, BUGS- NAT64 URL was allowed, U+FEFF / soft hyphen / fullwidth text slipped past the injection regexes, malformed URL raised instead of returning verdict. Currently Fixed and pinned.
